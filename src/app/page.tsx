@@ -1,0 +1,188 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
+import {
+  HOME_MATERIALS,
+  catalog,
+  getBestsellers,
+  getProductsByMaterial,
+} from "@/lib/catalog";
+import { SanctuaryHero } from "@/components/SanctuaryHero";
+import { ProductCard } from "@/components/ProductCard";
+import { BedLayeringWidget } from "@/components/BedLayeringWidget";
+
+export default function HomePage() {
+  const bestsellers = getBestsellers(8);
+  const eyewearItems = getProductsByMaterial("eyewear").slice(0, 4);
+
+  return (
+    <div>
+      {/* 1. Architectural Full-Bleed Sanctuary Hero */}
+      <SanctuaryHero />
+
+      {/* 2. Luxury Textile Material Showcase (4 Architectural Columns) */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
+              Curated Home Textiles
+            </span>
+            <h2 className="mt-1.5 font-serif text-3xl font-normal text-[#231F1D] sm:text-4xl">
+              Дээд зэрэглэлийн нэхмэл ба материал
+            </h2>
+          </div>
+          <Link
+            href="/fabrics"
+            className="text-xs font-medium uppercase tracking-[0.18em] text-[#231F1D] underline underline-offset-8 hover:text-[#A98C6D]"
+          >
+            Материалын хөтөч →
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          {HOME_MATERIALS.map((mat) => {
+            const items = getProductsByMaterial(mat.key);
+            const cover = items.find((i) => i.images[0])?.images[0];
+            return (
+              <Link
+                key={mat.key}
+                href={`/shop?material=${mat.key}`}
+                className="arch-card group flex flex-col overflow-hidden"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-[#EFE9E0]">
+                  {cover && (
+                    <img
+                      src={cover}
+                      alt={mat.titleMn}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#A98C6D]">
+                    {items.length} бүтээгдэхүүн
+                  </p>
+                  <h3 className="mt-1 font-serif text-lg text-[#231F1D] group-hover:text-[#A98C6D]">
+                    {mat.titleMn}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs text-[#786D63]">{mat.feelMn}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 3. Signature Silk Tencel & L'M Meser Gallery */}
+      <section className="border-y border-[#E8E0D5] bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
+                Signature Collection
+              </span>
+              <h2 className="mt-1.5 font-serif text-3xl font-normal text-[#231F1D] sm:text-4xl">
+                Онцлох Silk Tencel & L’M Meser сетүүд
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-2 self-start border border-[#231F1D] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#231F1D] transition hover:bg-[#231F1D] hover:text-white"
+            >
+              Бүх {catalog.products.length} бүтээгдэхүүн <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+            {bestsellers.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Interactive 3-Layer Bedroom Sanctuary Builder */}
+      <BedLayeringWidget />
+
+      {/* 5. Two Ulaanbaatar Showrooms Editorial Band */}
+      <section className="bg-[#EFE9E0] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden border border-[#DCD2C4]">
+                <img
+                  src="/images/editorial/gentlehome-sanctuary.jpg"
+                  alt="GENTLE HOME Ulaanbaatar Showroom aesthetic"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+            </div>
+            <div className="lg:col-span-6">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
+                Visit Our Boutiques
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-normal text-[#231F1D] sm:text-4xl">
+                Улаанбаатар хотын 2 салбар шоурумд зочлоорой
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#786D63]">
+                Silk Tencel болон L’M Meser даавууны зөөлөн мэдрэмжийг өөрийн гараар тэмтэрч үзээд сонголтоо хийх боломжтой.
+              </p>
+
+              <div className="mt-6 space-y-3">
+                {catalog.shop.showrooms.map((sr) => (
+                  <div
+                    key={sr.id}
+                    className="flex items-start gap-3 border border-[#DCD2C4] bg-[#F9F6F1] p-4"
+                  >
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A98C6D]" />
+                    <div>
+                      <p className="font-serif text-base text-[#231F1D]">{sr.name}</p>
+                      <p className="text-xs text-[#786D63]">
+                        {sr.address} · {sr.hours}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                href="/showrooms"
+                className="mt-6 inline-flex items-center gap-2 bg-[#231F1D] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-white hover:bg-[#A98C6D]"
+              >
+                Салбаруудын дэлгэрэнгүй <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Curated Eyewear Edit (Gentle Monster & Celine) */}
+      {eyewearItems.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
+                The Eyewear Edit
+              </span>
+              <h2 className="mt-1.5 font-serif text-3xl font-normal text-[#231F1D] sm:text-4xl">
+                Gentle Monster & Celine нарны шил
+              </h2>
+            </div>
+            <Link
+              href="/shop?material=eyewear"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-[#231F1D] underline underline-offset-8 hover:text-[#A98C6D]"
+            >
+              Бүх нарны шил үзэх →
+            </Link>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+            {eyewearItems.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-limestone: #F9F6F1;
+  --color-travertine: #EFE9E0;
+  --color-espresso: #231F1D;
+  --color-bronze: #A98C6D;
+  --color-taupe: #786D63;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F9F6F1;
+  color: #231F1D;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #F9F6F1;
+  color: #231F1D;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background-color: #E2D5C4;
+  color: #231F1D;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Architectural hairline gallery card */
+.arch-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E0D5;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.arch-card:hover {
+  transform: translateY(-2px);
+  border-color: #C7B6A2;
+  box-shadow: 0 22px 44px -24px rgba(35, 31, 29, 0.22);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
