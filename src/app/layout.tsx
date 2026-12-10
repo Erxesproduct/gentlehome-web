@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { SleepSanctuaryEffects } from "@/components/SleepSanctuaryEffects";
 import { ToastBanner } from "@/components/ToastBanner";
 import { StoreProvider } from "@/lib/store-context";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBottomNav />
           <CartDrawer />
           <QuickViewModal />
+          <SleepSanctuaryEffects />
           <ToastBanner />
         </StoreProvider>
       </body>

@@ -15,15 +15,15 @@ export function ProductCard({ product }: { product: ProductRecord }) {
 
   return (
     <article className="arch-card group flex h-full flex-col overflow-hidden">
-      {/* Gallery Photo */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#EFE9E0]">
+      {/* Gallery Photo with silky light-sheen hover */}
+      <div className="silk-sheen relative aspect-[4/5] overflow-hidden bg-[#EFE9E0]">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           {product.images[0] ? (
             <img
               src={product.images[0]}
               alt={product.name}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-106"
             />
           ) : (
             <div className="flex h-full items-center justify-center font-serif text-sm tracking-widest text-[#786D63]">

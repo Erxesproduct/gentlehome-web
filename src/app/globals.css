@@ -17,6 +17,38 @@ html {
   color: #231F1D;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  transition: background-color 1s ease, filter 1s ease;
+}
+
+/* Evening Candlelight Sanctuary Mode — cozy warm dim-lit bedroom ambiance */
+html.sanctuary-twilight {
+  background-color: #1B1715;
+}
+
+html.sanctuary-twilight body {
+  background-color: #1E1916;
+  color: #F2EAE0;
+}
+
+html.sanctuary-twilight header {
+  background-color: rgba(29, 24, 21, 0.92) !important;
+  border-color: rgba(169, 140, 109, 0.25) !important;
+}
+
+html.sanctuary-twilight header a,
+html.sanctuary-twilight header button:not(.bg-\[\#231F1D\]) {
+  color: #EFE9E0;
+}
+
+html.sanctuary-twilight .arch-card {
+  background-color: #27211E;
+  border-color: rgba(169, 140, 109, 0.25);
+}
+
+html.sanctuary-twilight .arch-card a,
+html.sanctuary-twilight .arch-card p,
+html.sanctuary-twilight .arch-card h3 {
+  color: #F2EAE0;
 }
 
 body {
@@ -26,6 +58,7 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 1s ease, color 0.8s ease;
 }
 
 button,
@@ -51,17 +84,146 @@ a {
   display: none;
 }
 
-/* Architectural hairline gallery card */
+/* Architectural gallery card with silky floating lift & sheen */
 .arch-card {
+  position: relative;
   background: #FFFFFF;
   border: 1px solid #E8E0D5;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    background-color 0.8s ease;
 }
 
 .arch-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-5px);
   border-color: #C7B6A2;
-  box-shadow: 0 22px 44px -24px rgba(35, 31, 29, 0.22);
+  box-shadow: 0 26px 48px -22px rgba(35, 31, 29, 0.24);
+}
+
+/* Silky diagonal sheen sweep on hover */
+.silk-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 250, 242, 0.32) 48%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .silk-sheen::after {
+  transform: translateX(120%);
+}
+
+/* Weightless drifting sunlight dust motes */
+@keyframes floatMote {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(24px, -48px, 0) scale(1.15);
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-14px, -110px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.sanctuary-mote {
+  animation-name: floatMote;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Hypnotic slow Ken Burns bedroom zoom */
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 26s ease-in-out infinite;
+}
+
+/* Sheer linen curtain light-ray breeze sway */
+@keyframes curtainSway {
+  0%, 100% {
+    transform: translateX(0%) skewX(-4deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translateX(6%) skewX(3deg);
+    opacity: 0.42;
+  }
+}
+
+.animate-curtain-light {
+  animation: curtainSway 14s ease-in-out infinite;
+}
+
+/* Parasympathetic sleep breathing pulse (12s cycle) */
+@keyframes sleepBreath {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  42% {
+    transform: scale(1.18);
+    opacity: 0.95;
+  }
+  58% {
+    transform: scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+.animate-sleep-breath {
+  animation: sleepBreath 12s ease-in-out infinite;
+}
+
+/* Gentle floating sleep-cloud pillow drift */
+@keyframes gentleDrift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-gentle-drift {
+  animation: gentleDrift 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanctuary-mote,
+  .animate-ken-burns,
+  .animate-curtain-light,
+  .animate-sleep-breath,
+  .animate-gentle-drift {
+    animation: none !important;
+  }
 }
 
 @media print {
