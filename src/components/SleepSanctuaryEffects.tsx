@@ -199,27 +199,28 @@ export function SleepSanctuaryEffects() {
         }}
       />
 
-      {/* Floating Sleep Sanctuary Controls (Twilight Lamp + Soft Ambient Rain/Lullaby) */}
-      <div className="no-print fixed bottom-20 left-3 z-40 flex items-center gap-2 lg:bottom-6 lg:left-6">
+      {/* Floating Sleep Sanctuary Controls — compact icon buttons on mobile, full pills on desktop */}
+      <div className="no-print fixed bottom-[4.75rem] right-3 z-30 flex items-center gap-1.5 lg:bottom-6 lg:left-6 lg:right-auto lg:gap-2">
         <button
           type="button"
           onClick={() => setEveningMode((v) => !v)}
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-medium tracking-wider shadow-lg backdrop-blur-md transition duration-500 ${
+          className={`inline-flex items-center gap-2 rounded-full border p-2.5 sm:px-3.5 sm:py-2 text-[11px] font-medium tracking-wider shadow-lg backdrop-blur-md transition duration-500 ${
             eveningMode
               ? "border-[#DFCBB3]/50 bg-[#231F1D]/90 text-[#DFCBB3]"
               : "border-[#E8E0D5] bg-[#F9F6F1]/90 text-[#231F1D] hover:border-[#A98C6D]"
           }`}
           title="Өдрийн болон шөнийн намуун гэрэлтүүлэг солих"
+          aria-label="Шөнийн амралтын гэрэлтүүлэг солих"
         >
           {eveningMode ? (
             <>
               <Sun className="h-3.5 w-3.5 text-[#DFCBB3]" />
-              <span>Өдрийн гэрэл</span>
+              <span className="hidden sm:inline">Өдрийн гэрэл</span>
             </>
           ) : (
             <>
               <Moon className="h-3.5 w-3.5 text-[#A98C6D]" />
-              <span>Шөнийн амралт</span>
+              <span className="hidden sm:inline">Шөнийн амралт</span>
             </>
           )}
         </button>
@@ -227,12 +228,13 @@ export function SleepSanctuaryEffects() {
         <button
           type="button"
           onClick={toggleSleepSound}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-medium tracking-wider shadow-lg backdrop-blur-md transition duration-500 ${
+          className={`inline-flex items-center gap-1.5 rounded-full border p-2.5 sm:px-3.5 sm:py-2 text-[11px] font-medium tracking-wider shadow-lg backdrop-blur-md transition duration-500 ${
             soundOn
               ? "border-[#DFCBB3]/60 bg-[#231F1D] text-[#DFCBB3]"
               : "border-[#E8E0D5] bg-[#F9F6F1]/90 text-[#231F1D] hover:border-[#A98C6D]"
           }`}
           title="Намуун амралтын аялгуу асаах / унтраах"
+          aria-label="Намуун амралтын аялгуу"
         >
           {soundOn ? (
             <>

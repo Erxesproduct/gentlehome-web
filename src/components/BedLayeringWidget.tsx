@@ -44,14 +44,14 @@ export function BedLayeringWidget() {
   const total = resolved.reduce((sum, r) => sum + getEffectivePrice(r.product), 0);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <div className="border border-[#E8E0D5] bg-white p-6 sm:p-10 lg:p-12">
+    <section className="mx-auto max-w-7xl px-3.5 py-10 sm:px-6 sm:py-20 lg:px-8">
+      <div className="border border-[#E8E0D5] bg-white p-4 sm:p-10 lg:p-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
-              <Layers className="h-3.5 w-3.5" /> The Art of Bed Layering
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] text-[#A98C6D]">
+              <Layers className="h-3.5 w-3.5 shrink-0" /> The Art of Bed Layering
             </span>
-            <h2 className="mt-2 font-serif text-3xl font-normal text-[#231F1D] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-2xl font-normal text-[#231F1D] break-words sm:text-4xl">
               Унтлагын өрөөгөө 3 давхаргаар төгс бүрдүүл
             </h2>
           </div>
@@ -62,7 +62,7 @@ export function BedLayeringWidget() {
                 key={s.key}
                 type="button"
                 onClick={() => setSuiteKey(s.key)}
-                className={`border px-4 py-2 text-xs font-medium uppercase tracking-wider transition ${
+                className={`border px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.06em] sm:tracking-wider transition ${
                   suiteKey === s.key
                     ? "border-[#231F1D] bg-[#231F1D] text-white"
                     : "border-[#E8E0D5] bg-[#F9F6F1] text-[#231F1D] hover:border-[#A98C6D]"
@@ -74,16 +74,16 @@ export function BedLayeringWidget() {
           </div>
         </div>
 
-        <p className="mt-3 text-sm text-[#786D63]">{suite.descMn}</p>
+        <p className="mt-3 text-xs sm:text-sm text-[#786D63]">{suite.descMn}</p>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-6 sm:mt-7 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
           {resolved.map(({ role, product }) => (
             <Link
               key={product.id}
               href={`/products/${product.slug}`}
-              className="group flex items-center gap-4 border border-[#E8E0D5] bg-[#F9F6F1] p-3.5 transition hover:border-[#A98C6D] sm:flex-col sm:items-stretch sm:p-4"
+              className="group flex items-center gap-3.5 border border-[#E8E0D5] bg-[#F9F6F1] p-3 transition hover:border-[#A98C6D] sm:flex-col sm:items-stretch sm:p-4"
             >
-              <div className="h-24 w-24 shrink-0 overflow-hidden bg-white sm:aspect-[4/3] sm:h-auto sm:w-full">
+              <div className="h-20 w-20 shrink-0 overflow-hidden bg-white sm:aspect-[4/3] sm:h-auto sm:w-full">
                 {product.images[0] && (
                   <img
                     src={product.images[0]}
@@ -94,13 +94,13 @@ export function BedLayeringWidget() {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A98C6D]">
+                <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.16em] text-[#A98C6D] break-words">
                   {role}
                 </p>
-                <p className="mt-1 line-clamp-2 font-serif text-base text-[#231F1D]">
+                <p className="mt-1 line-clamp-2 font-serif text-sm sm:text-base text-[#231F1D] break-words">
                   {product.name}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-[#231F1D]">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-[#231F1D]">
                   {formatMnt(getEffectivePrice(product))}
                 </p>
               </div>
@@ -108,7 +108,7 @@ export function BedLayeringWidget() {
           ))}
         </div>
 
-        <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-[#E8E0D5] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 sm:mt-7 flex flex-col items-stretch sm:items-center justify-between gap-4 border-t border-[#E8E0D5] pt-5 sm:pt-6 sm:flex-row">
           <div>
             <p className="text-xs text-[#786D63]">3 давхаргын иж бүрэн нийт дүн:</p>
             <p className="font-serif text-2xl text-[#231F1D]">{formatMnt(total)}</p>
@@ -121,7 +121,7 @@ export function BedLayeringWidget() {
                 `${suite.labelMn} 3 давхаргын иж бүрдэл сагсанд орлоо.`
               )
             }
-            className="inline-flex items-center gap-2 bg-[#231F1D] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#A98C6D]"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#231F1D] px-5 sm:px-7 py-3.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-white transition hover:bg-[#A98C6D]"
           >
             <ShoppingBag className="h-4 w-4" /> Иж бүрдэл сагсанд нэмэх
           </button>

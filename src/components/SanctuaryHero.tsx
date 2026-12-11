@@ -131,16 +131,16 @@ export function SanctuaryHero() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="relative mx-auto flex min-h-[580px] max-w-7xl flex-col justify-between px-4 py-12 sm:min-h-[660px] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-between px-4 py-8 sm:min-h-[660px] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Top Bar: Minimal Scene Switcher + Hypnotic Breathing Rhythm Pill */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {scenes.map((s, i) => (
               <button
                 key={s.key}
                 type="button"
                 onClick={() => setIdx(i)}
-                className={`relative overflow-hidden border px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] backdrop-blur-sm transition duration-500 ${
+                className={`relative overflow-hidden border px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.2em] backdrop-blur-sm transition duration-500 ${
                   i === idx
                     ? "border-[#DFCBB3] bg-[#DFCBB3]/95 text-[#231F1D]"
                     : "border-white/30 bg-black/25 text-white/85 hover:border-white/70"
@@ -161,20 +161,20 @@ export function SanctuaryHero() {
           </div>
 
           {/* Sleep-Inducing Breathing Rhythm Aura */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DFCBB3]/35 bg-black/30 px-4 py-1.5 backdrop-blur-md">
-            <span className="relative flex h-3 w-3 items-center justify-center">
+          <div className="inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[#DFCBB3]/35 bg-black/30 px-3 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md">
+            <span className="relative flex h-3 w-3 shrink-0 items-center justify-center">
               <span className="animate-sleep-breath absolute h-4 w-4 rounded-full bg-[#DFCBB3]/60 blur-[1px]" />
               <span className="relative h-1.5 w-1.5 rounded-full bg-[#F9F6F1]" />
             </span>
-            <span className="text-[11px] font-light tracking-wider text-[#EFE9E0]">
+            <span className="truncate text-[10px] sm:text-[11px] font-light tracking-wide text-[#EFE9E0]">
               {breathText}
             </span>
           </div>
         </div>
 
         {/* Center Editorial Copy + Weightless Floating Featured Piece */}
-        <div className="my-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="my-7 sm:my-10 grid grid-cols-1 items-end gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={scene.key}
@@ -183,26 +183,26 @@ export function SanctuaryHero() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#DFCBB3]">
+                <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.24em] text-[#DFCBB3] break-words">
                   {scene.eyebrow}
                 </p>
-                <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-3 sm:mt-4 font-serif text-[28px] font-normal leading-[1.16] tracking-tight text-white break-words sm:text-5xl lg:text-6xl">
                   {scene.headline}
                 </h1>
-                <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#EFE9E0]/90 sm:text-base">
+                <p className="mt-3 sm:mt-4 max-w-xl text-xs sm:text-base font-light leading-relaxed text-[#EFE9E0]/90">
                   {scene.subline}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
                   <Link
                     href={scene.ctaHref}
-                    className="inline-flex items-center gap-2.5 bg-[#F9F6F1] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#231F1D] transition duration-500 hover:bg-[#DFCBB3]"
+                    className="inline-flex items-center justify-center gap-2 bg-[#F9F6F1] px-5 sm:px-7 py-3 sm:py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#231F1D] transition duration-500 hover:bg-[#DFCBB3]"
                   >
                     Цуглуулга үзэх <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/showrooms"
-                    className="inline-flex items-center gap-2 border border-white/45 bg-black/20 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white backdrop-blur-xs transition duration-500 hover:bg-white/15"
+                    className="inline-flex items-center justify-center gap-2 border border-white/45 bg-black/20 px-5 sm:px-6 py-3 sm:py-3.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white backdrop-blur-xs transition duration-500 hover:bg-white/15"
                   >
                     2 Салбар шоурум
                   </Link>
@@ -213,12 +213,12 @@ export function SanctuaryHero() {
 
           {/* Right Weightless Floating Glass Product Card */}
           {featured && (
-            <div className="lg:col-span-5 lg:justify-self-end">
-              <div className="animate-gentle-drift w-full max-w-sm border border-white/25 bg-[#1A1614]/65 p-4 shadow-2xl backdrop-blur-md">
-                <div className="flex items-center gap-4">
+            <div className="min-w-0 lg:col-span-5 lg:justify-self-end">
+              <div className="animate-gentle-drift w-full max-w-sm border border-white/25 bg-[#1A1614]/65 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md">
+                <div className="flex items-center gap-3 sm:gap-4">
                   <Link
                     href={`/products/${featured.slug}`}
-                    className="h-20 w-20 shrink-0 overflow-hidden bg-[#EFE9E0]"
+                    className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden bg-[#EFE9E0]"
                   >
                     {featured.images[0] && (
                       <img
@@ -229,16 +229,16 @@ export function SanctuaryHero() {
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#DFCBB3]">
+                    <p className="text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#DFCBB3]">
                       Онцлох сонголт
                     </p>
                     <Link
                       href={`/products/${featured.slug}`}
-                      className="mt-0.5 block truncate font-serif text-base text-white hover:text-[#DFCBB3]"
+                      className="mt-0.5 block truncate font-serif text-sm sm:text-base text-white hover:text-[#DFCBB3]"
                     >
                       {featured.name}
                     </Link>
-                    <p className="mt-1 text-sm font-medium text-[#DFCBB3]">
+                    <p className="mt-1 text-xs sm:text-sm font-medium text-[#DFCBB3]">
                       {formatMnt(getEffectivePrice(featured))}
                     </p>
                   </div>
@@ -246,7 +246,7 @@ export function SanctuaryHero() {
                 <button
                   type="button"
                   onClick={() => addToCart(featured.id, 1, undefined, true)}
-                  className="mt-3.5 flex w-full items-center justify-center gap-2 border border-[#DFCBB3]/60 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F9F6F1] transition duration-500 hover:bg-[#DFCBB3] hover:text-[#231F1D]"
+                  className="mt-3 flex w-full items-center justify-center gap-2 border border-[#DFCBB3]/60 py-2.5 text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#F9F6F1] transition duration-500 hover:bg-[#DFCBB3] hover:text-[#231F1D]"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" /> Сагсанд нэмэх
                 </button>
@@ -256,18 +256,24 @@ export function SanctuaryHero() {
         </div>
 
         {/* Bottom Architectural Metrics */}
-        <div className="grid grid-cols-3 gap-4 border-t border-white/20 pt-5 text-xs">
-          <div>
-            <p className="font-serif text-xl text-[#DFCBB3] sm:text-2xl">{catalog.products.length}+</p>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-white/70">Сонгомол бүтээгдэхүүн</p>
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 border-t border-white/20 pt-4 sm:pt-5 text-xs">
+          <div className="min-w-0">
+            <p className="font-serif text-lg sm:text-2xl text-[#DFCBB3]">{catalog.products.length}+</p>
+            <p className="mt-0.5 text-[9px] sm:text-[10px] uppercase leading-snug tracking-[0.04em] sm:tracking-[0.16em] text-white/75 break-words">
+              Бүтээгдэхүүн
+            </p>
           </div>
-          <div>
-            <p className="font-serif text-xl text-[#DFCBB3] sm:text-2xl">10:00</p>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-white/70">Өдөр бүр хүргэлт</p>
+          <div className="min-w-0">
+            <p className="font-serif text-lg sm:text-2xl text-[#DFCBB3]">10:00</p>
+            <p className="mt-0.5 text-[9px] sm:text-[10px] uppercase leading-snug tracking-[0.04em] sm:tracking-[0.16em] text-white/75 break-words">
+              Өдөр бүр хүргэлт
+            </p>
           </div>
-          <div>
-            <p className="font-serif text-xl text-[#DFCBB3] sm:text-2xl">2 салбар</p>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-white/70">Улаанбаатар шоурум</p>
+          <div className="min-w-0">
+            <p className="font-serif text-lg sm:text-2xl text-[#DFCBB3]">2 салбар</p>
+            <p className="mt-0.5 text-[9px] sm:text-[10px] uppercase leading-snug tracking-[0.04em] sm:tracking-[0.16em] text-white/75 break-words">
+              УБ шоурум
+            </p>
           </div>
         </div>
       </div>

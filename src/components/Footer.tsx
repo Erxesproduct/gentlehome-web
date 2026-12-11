@@ -5,8 +5,8 @@ import { catalog } from "@/lib/catalog";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#E8E0D5] bg-[#231F1D] text-[#EFE9E0] pb-20 lg:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+    <footer className="border-t border-[#E8E0D5] bg-[#231F1D] text-[#EFE9E0] pb-24 lg:pb-0">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-4">
@@ -16,9 +16,9 @@ export function Footer() {
                 alt="GENTLE HOME"
                 className="h-12 w-12 rounded-full bg-white p-1 object-contain"
               />
-              <div>
-                <p className="font-serif text-xl tracking-[0.2em] text-white">GENTLE HOME</p>
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#A98C6D]">
+              <div className="min-w-0">
+                <p className="font-serif text-lg sm:text-xl tracking-[0.14em] sm:tracking-[0.2em] text-white">GENTLE HOME</p>
+                <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-[#A98C6D]">
                   Luxury Home Sanctuary
                 </p>
               </div>
@@ -111,9 +111,9 @@ export function Footer() {
                 </a>
                 <a
                   href={`mailto:${catalog.shop.email}`}
-                  className="inline-flex items-center gap-2 hover:text-white"
+                  className="inline-flex items-center gap-2 break-all hover:text-white"
                 >
-                  <Mail className="h-4 w-4 text-[#A98C6D]" /> {catalog.shop.email}
+                  <Mail className="h-4 w-4 shrink-0 text-[#A98C6D]" /> {catalog.shop.email}
                 </a>
               </div>
             </div>

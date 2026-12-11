@@ -39,14 +39,14 @@ export function ProductDetailClient({
   return (
     <div className="pb-24 lg:pb-14">
       <div className="border-b border-[#E8E0D5] bg-[#EFE9E0]/60 py-3">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#231F1D] hover:text-[#A98C6D]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#231F1D] hover:text-[#A98C6D]"
           >
-            <ArrowLeft className="h-4 w-4" /> Цуглуулга руу буцах
+            <ArrowLeft className="h-4 w-4" /> Буцах
           </Link>
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#786D63]">
+          <span className="min-w-0 truncate text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#786D63]">
             {product.categoryName}
           </span>
         </div>
@@ -106,7 +106,7 @@ export function ProductDetailClient({
               {mat.subtitleEn}
             </p>
 
-            <h1 className="mt-2 font-serif text-3xl font-normal leading-tight text-[#231F1D] sm:text-4xl">
+            <h1 className="mt-2 font-serif text-2xl font-normal leading-tight text-[#231F1D] break-words sm:text-4xl">
               {product.name}
             </h1>
 
@@ -182,10 +182,10 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={() => addToCart(product.id, quantity, selectedOption, true)}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-[#231F1D] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#A98C6D]"
+                className="min-w-0 flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#231F1D] px-4 sm:px-6 py-3.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.18em] text-white transition hover:bg-[#A98C6D]"
               >
-                <ShoppingBag className="h-4 w-4" />
-                Сагсанд нэмэх · {formatMnt(price * quantity)}
+                <ShoppingBag className="h-4 w-4 shrink-0" />
+                <span className="truncate">Сагсанд · {formatMnt(price * quantity)}</span>
               </button>
 
               <button
@@ -264,18 +264,18 @@ export function ProductDetailClient({
       </div>
 
       {/* Sticky Mobile Add Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8E0D5] bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8E0D5] bg-white px-3.5 py-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="flex items-center gap-3">
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="truncate text-[11px] text-[#786D63]">{product.name}</p>
-            <p className="font-serif text-lg text-[#231F1D]">{formatMnt(price * quantity)}</p>
+            <p className="font-serif text-base font-semibold text-[#231F1D]">{formatMnt(price * quantity)}</p>
           </div>
           <button
             type="button"
             onClick={() => addToCart(product.id, quantity, selectedOption, true)}
-            className="ml-auto inline-flex shrink-0 items-center gap-2 bg-[#231F1D] px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 bg-[#231F1D] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.08em] text-white"
           >
-            <ShoppingBag className="h-4 w-4 text-[#DFCBB3]" /> Сагсанд нэмэх
+            <ShoppingBag className="h-3.5 w-3.5 text-[#DFCBB3]" /> Сагслах
           </button>
         </div>
       </div>

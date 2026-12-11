@@ -20,12 +20,12 @@ const SIZE_GUIDE = [
 export default function FabricsPage() {
   return (
     <div>
-      <section className="bg-[#231F1D] py-14 text-white sm:py-20">
+      <section className="bg-[#231F1D] py-10 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#DFCBB3]">
+          <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.26em] text-[#DFCBB3]">
             Textile & Sizing Atelier
           </span>
-          <h1 className="mt-3 font-serif text-4xl font-normal sm:text-5xl">
+          <h1 className="mt-2.5 sm:mt-3 font-serif text-3xl font-normal break-words sm:text-5xl">
             Материал ба орны хэмжээний хөтөч
           </h1>
           <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-[#EFE9E0]/85">
@@ -70,7 +70,7 @@ export default function FabricsPage() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A98C6D]">
                     {mat.subtitleEn}
                   </p>
-                  <h2 className="mt-1 font-serif text-3xl text-[#231F1D]">{mat.titleMn}</h2>
+                  <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#231F1D] break-words">{mat.titleMn}</h2>
                   <p className="mt-1.5 max-w-2xl text-sm text-[#786D63]">
                     {mat.descriptionMn} ({mat.feelMn} · {mat.seasonMn})
                   </p>

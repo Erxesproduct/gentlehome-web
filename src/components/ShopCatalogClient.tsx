@@ -224,12 +224,12 @@ export function ShopCatalogClient() {
   const visibleProducts = filteredProducts.slice(0, visibleCount);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <div className="border border-[#E8E0D5] bg-[#231F1D] p-6 text-white sm:p-10">
-        <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#DFCBB3]">
+    <div className="mx-auto max-w-7xl px-3.5 py-6 sm:px-6 sm:py-12 lg:px-8">
+      <div className="border border-[#E8E0D5] bg-[#231F1D] p-5 text-white sm:p-10">
+        <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.26em] text-[#DFCBB3] break-words">
           GENTLE HOME · {allProducts.length} СОНГОМОЛ БҮТЭЭГДЭХҮҮН
         </span>
-        <h1 className="mt-2 font-serif text-3xl font-normal sm:text-5xl">
+        <h1 className="mt-2 font-serif text-2xl font-normal break-words sm:text-5xl">
           Гэр ахуй & Тансаг нэхмэлийн цуглуулга
         </h1>
         <p className="mt-2 max-w-2xl text-xs font-light leading-relaxed text-[#EFE9E0]/80 sm:text-sm">
@@ -238,9 +238,9 @@ export function ShopCatalogClient() {
       </div>
 
       {/* Search + Sort */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 sm:mt-6 flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#A98C6D]" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A98C6D]" />
           <input
             type="search"
             value={query}
@@ -248,16 +248,16 @@ export function ShopCatalogClient() {
               setQuery(e.target.value);
               setVisibleCount(PAGE_SIZE);
             }}
-            placeholder="Silk Tencel, L’M Meser, хөнжил, дэр, шил хайх..."
-            className="w-full border border-[#E8E0D5] bg-white py-2.5 pr-4 pl-10 text-base sm:text-sm text-[#231F1D] placeholder:text-[#9CA3AF] focus:border-[#231F1D] focus:outline-none"
+            placeholder="Silk Tencel, хөнжил, дэр, шил..."
+            className="w-full border border-[#E8E0D5] bg-white py-2.5 pr-3.5 pl-10 text-base sm:text-sm text-[#231F1D] placeholder:text-[#9CA3AF] focus:border-[#231F1D] focus:outline-none"
           />
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-2 bg-[#231F1D] px-4 py-2 text-xs font-medium uppercase tracking-wider text-white lg:hidden"
+            className="inline-flex shrink-0 items-center gap-1.5 bg-[#231F1D] px-3.5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white lg:hidden"
           >
             <SlidersHorizontal className="h-3.5 w-3.5 text-[#DFCBB3]" />
             Шүүлтүүр {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}
@@ -267,11 +267,11 @@ export function ShopCatalogClient() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortMode)}
             aria-label="Эрэмбэлэх"
-            className="border border-[#E8E0D5] bg-white px-4 py-2 text-base sm:text-xs font-medium text-[#231F1D] focus:outline-none"
+            className="min-w-0 flex-1 sm:flex-initial border border-[#E8E0D5] bg-white px-3 sm:px-4 py-2 text-sm sm:text-xs font-medium text-[#231F1D] focus:outline-none"
           >
             <option value="featured">Онцлох & Шинэ</option>
-            <option value="price_asc">Үнэ: Багаас их рүү</option>
-            <option value="price_desc">Үнэ: Ихээс бага руу</option>
+            <option value="price_asc">Үнэ: Багаас их</option>
+            <option value="price_desc">Үнэ: Ихээс бага</option>
             <option value="discount">Хямдрал ихтэй</option>
           </select>
         </div>
@@ -314,7 +314,7 @@ export function ShopCatalogClient() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
                 {visibleProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

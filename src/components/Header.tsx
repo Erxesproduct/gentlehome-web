@@ -37,9 +37,9 @@ export function Header() {
   return (
     <>
       {/* Architectural Top Bar */}
-      <div className="bg-[#231F1D] px-4 py-2 text-center text-[11px] font-light tracking-[0.12em] text-[#EFE9E0]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-0.5">
-          <span>ӨДӨР БҮР 10:00 ЦАГТ ХҮРГЭЛТ · 7,000₮</span>
+      <div className="bg-[#231F1D] px-3 py-2 text-center text-[10px] sm:text-[11px] font-light tracking-[0.06em] sm:tracking-[0.12em] text-[#EFE9E0]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-0.5">
+          <span className="truncate max-w-full">ӨДӨР БҮР 10:00 ЦАГТ ХҮРГЭЛТ · 7,000₮</span>
           <span className="hidden text-[#A98C6D] sm:inline">|</span>
           <span className="hidden sm:inline">НАРНЫ ХОРООЛОЛ & PARADISE PLAZA 408</span>
           <span className="hidden text-[#A98C6D] md:inline">|</span>
@@ -51,29 +51,29 @@ export function Header() {
 
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[#E8E0D5] bg-[#F9F6F1]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-3 sm:px-6 lg:px-8">
           {/* Mobile Menu Trigger */}
           <button
             type="button"
             onClick={() => setMenuOpenPath(mobileMenuOpen ? null : pathname)}
-            className="flex h-10 w-10 items-center justify-center text-[#231F1D] lg:hidden"
+            className="flex h-9 w-9 shrink-0 items-center justify-center text-[#231F1D] lg:hidden"
             aria-label="Цэс"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
           {/* Architectural Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <img
               src={catalog.shop.logo}
               alt="GENTLE HOME"
-              className="h-10 w-10 rounded-full border border-[#E8E0D5] bg-white object-contain p-1 sm:h-11 sm:w-11"
+              className="h-8 w-8 shrink-0 rounded-full border border-[#E8E0D5] bg-white object-contain p-0.5 sm:h-11 sm:w-11 sm:p-1"
             />
-            <div className="leading-none">
-              <span className="block font-serif text-lg font-medium tracking-[0.18em] text-[#231F1D] sm:text-xl">
+            <div className="min-w-0 leading-none">
+              <span className="block truncate font-serif text-sm font-medium tracking-[0.1em] text-[#231F1D] sm:text-xl sm:tracking-[0.18em]">
                 GENTLE HOME
               </span>
-              <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.26em] text-[#786D63]">
+              <span className="mt-0.5 sm:mt-1 block truncate text-[8px] font-medium uppercase tracking-[0.12em] text-[#786D63] sm:text-[9px] sm:tracking-[0.26em]">
                 Luxury Home Sanctuary
               </span>
             </div>
@@ -100,11 +100,11 @@ export function Header() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen((s) => !s)}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-[#231F1D] transition hover:bg-[#EFE9E0]"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#231F1D] transition hover:bg-[#EFE9E0]"
               aria-label="Хайх"
             >
               <Search className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -134,10 +134,10 @@ export function Header() {
             <button
               type="button"
               onClick={() => setCartDrawerOpen(true)}
-              className="flex h-10 items-center gap-2 border border-[#231F1D] bg-[#231F1D] px-3.5 text-xs font-medium tracking-wider text-white transition hover:bg-[#3A3431] sm:px-4"
+              className="flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 border border-[#231F1D] bg-[#231F1D] px-2.5 sm:px-4 text-xs font-medium tracking-wider text-white transition hover:bg-[#3A3431]"
               aria-label="Сагс"
             >
-              <ShoppingBag className="h-4 w-4 text-[#DFCBB3]" />
+              <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#DFCBB3]" />
               <span className="hidden uppercase sm:inline">Сагс</span>
               <span className="text-[11px] font-semibold text-[#DFCBB3]">({cartCount})</span>
             </button>
@@ -146,27 +146,27 @@ export function Header() {
 
         {/* Search Drawer */}
         {searchOpen && (
-          <div className="border-t border-[#E8E0D5] bg-white px-4 py-4">
-            <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl items-center gap-3">
-              <Search className="h-4 w-4 text-[#A98C6D]" />
+          <div className="border-t border-[#E8E0D5] bg-white px-3 py-3 sm:px-4 sm:py-4">
+            <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl items-center gap-2 sm:gap-3">
+              <Search className="h-4 w-4 shrink-0 text-[#A98C6D]" />
               <input
                 type="search"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Silk Tencel, L’M Meser, эко хөнжил, дэр, Gentle Monster хайх..."
-                className="flex-1 bg-transparent text-base sm:text-sm text-[#231F1D] placeholder:text-[#9CA3AF] focus:outline-none"
+                placeholder="Silk Tencel, хөнжил, дэр, шил..."
+                className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#231F1D] placeholder:text-[#9CA3AF] focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-[#231F1D] px-5 py-2 text-xs font-medium uppercase tracking-wider text-white"
+                className="shrink-0 bg-[#231F1D] px-3.5 sm:px-5 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-wider text-white"
               >
                 Хайх
               </button>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="p-1.5 text-[#786D63]"
+                className="shrink-0 p-1 text-[#786D63]"
                 aria-label="Хаах"
               >
                 <X className="h-4 w-4" />

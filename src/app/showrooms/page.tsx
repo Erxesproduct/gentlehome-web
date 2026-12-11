@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 export default function ShowroomsPage() {
   return (
     <div>
-      <section className="bg-[#231F1D] py-14 text-white sm:py-20">
+      <section className="bg-[#231F1D] py-10 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#DFCBB3]">
+          <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.26em] text-[#DFCBB3]">
             Ulaanbaatar Showrooms
           </span>
-          <h1 className="mt-3 font-serif text-4xl font-normal sm:text-5xl">
+          <h1 className="mt-2.5 sm:mt-3 font-serif text-3xl font-normal break-words sm:text-5xl">
             GENTLE HOME 2 салбар шоурум
           </h1>
           <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-[#EFE9E0]/85">
@@ -30,11 +30,11 @@ export default function ShowroomsPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {catalog.shop.showrooms.map((sr) => (
-            <div key={sr.id} className="border border-[#E8E0D5] bg-white p-7 sm:p-8">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A98C6D]">
+            <div key={sr.id} className="border border-[#E8E0D5] bg-white p-5 sm:p-8">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#A98C6D]">
                 GENTLE HOME BOUTIQUE
               </span>
-              <h2 className="mt-2 font-serif text-2xl text-[#231F1D] sm:text-3xl">{sr.name}</h2>
+              <h2 className="mt-2 font-serif text-xl text-[#231F1D] break-words sm:text-3xl">{sr.name}</h2>
               <div className="mt-4 space-y-2.5 text-sm text-[#4B453F]">
                 <p className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A98C6D]" />

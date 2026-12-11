@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-[100dvh] flex flex-col bg-[#F9F6F1] text-[#231F1D] antialiased">
         <StoreProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />
           <MobileBottomNav />
           <CartDrawer />
